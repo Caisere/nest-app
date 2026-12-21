@@ -73,4 +73,15 @@ export class UsersService {
 
     return this.users[findUserIndex];
   }
+
+  deleteUser(id: number) {
+    console.log('delete user called');
+    const currentUserIndex = this.users.findIndex((user) => user.id === id);
+
+    if (currentUserIndex === -1) {
+      throw new NotFoundException(`User with id: ${id} not found`);
+    }
+
+    return this.users.splice(currentUserIndex, 1);
+  }
 }
