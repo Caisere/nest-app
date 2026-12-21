@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 
-export interface User {
+export interface UserInterface {
   id: number;
   name: string;
   email: string;
@@ -11,7 +11,7 @@ export interface User {
 
 @Injectable()
 export class UsersService {
-  private users: User[] = [
+  private users: UserInterface[] = [
     {
       id: 1,
       name: 'John Doe',
@@ -20,18 +20,38 @@ export class UsersService {
       createdAt: new Date(),
     },
   ];
+  private getUserId(): number {
+    const lastUserId = Math.max(...this.users.map((user) => user.id)) + 1;
+    return lastUserId;
+  }
 
-  getUsers(): User[] {
+  getUsers(): UserInterface[] {
     return this.users;
   }
 
-  getUserById(id: number): User {
-    const user = this.getUsers().find((user) => user.id === id);
+  getUserById(id: number): UserInterface {
+    const user = this.users.find((user) => user.id === id);
 
     if (!user) {
       throw new NotFoundException(`User with id: ${id} not found`);
     }
 
     return user;
+  }
+
+  createUser(
+    userData: Omit<UserInterface, 'id' | 'createdAt' | 'updatedAt'>,
+  ): UserInterface {
+    const newUser: UserInterface = {
+      id: this.getUserId(),
+      name: userData.name,
+      age: userData.age,
+      email: userData.email,
+      createdAt: new Date(),
+    };
+
+    this.users.push(newUser);
+
+    return newUser;
   }
 }
