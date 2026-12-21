@@ -54,4 +54,23 @@ export class UsersService {
 
     return newUser;
   }
+
+  updateUser(
+    id: number,
+    updateData: Partial<Omit<UserInterface, 'id' | 'createdAt'>>,
+  ): UserInterface {
+    const findUserIndex = this.users.findIndex((user) => user.id === id);
+
+    if (findUserIndex === -1) {
+      throw new NotFoundException(`User with id: ${id} not found`);
+    }
+
+    this.users[findUserIndex] = {
+      ...this.users[findUserIndex],
+      ...updateData,
+      updatedAt: new Date(),
+    };
+
+    return this.users[findUserIndex];
+  }
 }

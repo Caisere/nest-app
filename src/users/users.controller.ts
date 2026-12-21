@@ -6,6 +6,7 @@ import {
   HttpStatus,
   Param,
   ParseIntPipe,
+  Patch,
   Post,
 } from '@nestjs/common';
 import { type UserInterface, UsersService } from './users.service.js';
@@ -37,5 +38,14 @@ export class UsersController {
     //   age: 100,
     // };
     return this.usersService.createUser(userData);
+  }
+
+  @Patch(':id')
+  @HttpCode(HttpStatus.ACCEPTED)
+  updateUser(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() updateUserData: Partial<Omit<UserInterface, 'id' | 'createdAt'>>,
+  ): UserInterface {
+    return this.usersService.updateUser(id, updateUserData);
   }
 }
