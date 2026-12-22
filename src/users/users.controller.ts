@@ -11,6 +11,7 @@ import {
   Post,
 } from '@nestjs/common';
 import { type UserInterface, UsersService } from './users.service.js';
+import { CreateUserDto, UpdateUserDto } from './dto/create-user.dto.js';
 
 @Controller('users')
 export class UsersController {
@@ -30,9 +31,7 @@ export class UsersController {
 
   @Post()
   @HttpCode(HttpStatus.CREATED)
-  createUser(
-    @Body() userData: Omit<UserInterface, 'id' | 'createdAt' | 'updatedAt'>,
-  ): UserInterface {
+  createUser(@Body() userData: CreateUserDto): UserInterface {
     // const mockUser = {
     //   name: 'Omoshola E',
     //   email: 'test@email.com',
@@ -45,7 +44,7 @@ export class UsersController {
   @HttpCode(HttpStatus.ACCEPTED)
   updateUser(
     @Param('id', ParseIntPipe) id: number,
-    @Body() updateUserData: Partial<Omit<UserInterface, 'id' | 'createdAt'>>,
+    @Body() updateUserData: UpdateUserDto,
   ): UserInterface {
     return this.usersService.updateUser(id, updateUserData);
   }

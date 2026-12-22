@@ -1,4 +1,10 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  UsePipes,
+  ValidationPipe,
+} from '@nestjs/common';
+import { CreateUserDto, UpdateUserDto } from './dto/create-user.dto.js';
 
 export interface UserInterface {
   id: number;
@@ -29,6 +35,7 @@ export class UsersService {
     return this.users;
   }
 
+  // @UsePipes(new ValidationPipe({}))
   getUserById(id: number): UserInterface {
     const user = this.users.find((user) => user.id === id);
 
@@ -39,9 +46,7 @@ export class UsersService {
     return user;
   }
 
-  createUser(
-    userData: Omit<UserInterface, 'id' | 'createdAt' | 'updatedAt'>,
-  ): UserInterface {
+  createUser(userData: CreateUserDto): UserInterface {
     const newUser: UserInterface = {
       id: this.getUserId(),
       name: userData.name,
@@ -55,10 +60,7 @@ export class UsersService {
     return newUser;
   }
 
-  updateUser(
-    id: number,
-    updateData: Partial<Omit<UserInterface, 'id' | 'createdAt'>>,
-  ): UserInterface {
+  updateUser(id: number, updateData: UpdateUserDto): UserInterface {
     const findUserIndex = this.users.findIndex((user) => user.id === id);
 
     if (findUserIndex === -1) {
