@@ -32,11 +32,6 @@ export class UsersController {
   @Post()
   @HttpCode(HttpStatus.CREATED)
   createUser(@Body() userData: CreateUserDto): UserInterface {
-    // const mockUser = {
-    //   name: 'Omoshola E',
-    //   email: 'test@email.com',
-    //   age: 100,
-    // };
     return this.usersService.createUser(userData);
   }
 
