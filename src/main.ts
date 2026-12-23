@@ -11,6 +11,7 @@ async function bootstrap() {
       transform: true,
     }),
   );
+  app.setGlobalPrefix('api/v1', { exclude: ['health'] });
   await app.listen(process.env.PORT ?? 3000);
 }
 await bootstrap();
