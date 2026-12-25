@@ -3,11 +3,18 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { HealthController } from './health/health.controller.js';
 import { UsersModule } from './users/users.module.js';
-// import {} from 
+import { ConfigModule } from '@nestjs/config';
+import {} from 'typeorm';
+import { EnvValidation } from './validations/env.validation.js';
 
 @Module({
   imports: [
-    UsersModule
+    ConfigModule.forRoot({
+      isGlobal: true,
+      validationSchema: EnvValidation,
+    }),
+
+    UsersModule,
   ],
   controllers: [AppController, HealthController],
   providers: [AppService],

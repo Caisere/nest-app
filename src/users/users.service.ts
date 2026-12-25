@@ -1,8 +1,6 @@
-import {
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateUserDto, UpdateUserDto } from './dto/create-user.dto.js';
+import { ConfigService } from '@nestjs/config';
 
 export interface UserInterface {
   id: number;
@@ -15,6 +13,7 @@ export interface UserInterface {
 
 @Injectable()
 export class UsersService {
+  constructor(private readonly configService: ConfigService) {}
   private users: UserInterface[] = [
     {
       id: 1,
@@ -30,6 +29,7 @@ export class UsersService {
   }
 
   getUsers(): UserInterface[] {
+    // console.log(this.configService.get<string>('DATABASE_URL'));
     return this.users;
   }
 
