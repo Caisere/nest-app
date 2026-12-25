@@ -5,7 +5,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { User } from '../entities/user.entity.js';
 
 @Module({
-  exports: [TypeOrmModule.forFeature([User]), UsersService],
+  imports: [TypeOrmModule.forFeature([User])],
+  exports: [UsersService],
   controllers: [UsersController],
   providers: [UsersService],
 })

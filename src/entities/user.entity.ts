@@ -9,7 +9,7 @@ import {
 @Entity()
 export class User {
   @PrimaryGeneratedColumn()
-  id: string;
+  id: number;
 
   @Column({ length: 50 })
   name: string;
@@ -17,7 +17,7 @@ export class User {
   @Column({ length: 30 })
   email: string;
 
-  @Column({ type: 'number' })
+  @Column()
   age: number;
 
   @CreateDateColumn()

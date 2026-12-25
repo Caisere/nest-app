@@ -10,8 +10,9 @@ import {
   Patch,
   Post,
 } from '@nestjs/common';
-import { type UserInterface, UsersService } from './users.service.js';
+import { UsersService } from './users.service.js';
 import { CreateUserDto, UpdateUserDto } from './dto/create-user.dto.js';
+import { User } from '../entities/user.entity.js';
 
 @Controller('users')
 export class UsersController {
@@ -19,34 +20,34 @@ export class UsersController {
 
   @Get()
   @HttpCode(HttpStatus.OK)
-  getUsers() {
+  async getUsers() {
     return this.usersService.getUsers();
   }
 
   @Get(':id')
   @HttpCode(HttpStatus.OK)
-  getUserById(@Param('id', ParseIntPipe) id: number): UserInterface {
+  async getUserById(@Param('id', ParseIntPipe) id: number): Promise<User> {
     return this.usersService.getUserById(id);
   }
 
   @Post()
   @HttpCode(HttpStatus.CREATED)
-  createUser(@Body() userData: CreateUserDto): UserInterface {
+  async createUser(@Body() userData: CreateUserDto): Promise<User> {
     return this.usersService.createUser(userData);
   }
 
   @Patch(':id')
   @HttpCode(HttpStatus.ACCEPTED)
-  updateUser(
+  async updateUser(
     @Param('id', ParseIntPipe) id: number,
     @Body() updateUserData: UpdateUserDto,
-  ): UserInterface {
+  ): Promise<User> {
     return this.usersService.updateUser(id, updateUserData);
   }
 
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
-  deleteUser(@Param('id', ParseIntPipe) id: number) {
+  async deleteUser(@Param('id', ParseIntPipe) id: number) {
     return this.usersService.deleteUser(id);
   }
 }

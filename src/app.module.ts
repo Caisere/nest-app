@@ -19,6 +19,8 @@ import { User } from './entities/user.entity.js';
       useFactory: (config: ConfigService) => ({
         type: 'postgres',
         url: config.get<string>('DATABASE_URL'),
+        migrations: ['dist/migrations/*.js'],
+        migrationsRun: true,
         autoLoadEntities: true,
         synchronize: true,
         entities: [User],

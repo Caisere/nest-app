@@ -22,28 +22,14 @@ export class UsersService {
     @InjectRepository(User)
     private readonly userService: Repository<User>,
   ) {}
-  private users: UserInterface[] = [
-    {
-      id: 1,
-      name: 'John Doe',
-      email: 'johndoe@gmail.com',
-      age: 24,
-      createdAt: new Date(),
-    },
-  ];
-  private getUserId(): number {
-    const lastUserId = Math.max(...this.users.map((user) => user.id)) + 1;
-    return lastUserId;
-  }
 
-  getUsers(): UserInterface[] {
-    // console.log(this.configService.get<string>('DATABASE_URL'));
-    return this.users;
+  async getUsers(): Promise<User[]> {
+    return await this.userService.find();
   }
 
   // @UsePipes(new ValidationPipe({}))
-  getUserById(id: number): UserInterface {
-    const user = this.users.find((user) => user.id === id);
+  async getUserById(id: number): Promise<User> {
+    const user = await this.userService.findOneBy({ id });
 
     if (!user) {
       throw new NotFoundException(`User with id: ${id} not found`);
@@ -52,44 +38,37 @@ export class UsersService {
     return user;
   }
 
-  createUser(userData: CreateUserDto): UserInterface {
-    const newUser: UserInterface = {
-      id: this.getUserId(),
+  async createUser(userData: CreateUserDto): Promise<User> {
+    const newlyCreatedUser = this.userService.create({
       name: userData.name,
       age: userData.age,
       email: userData.email,
-      createdAt: new Date(),
-    };
+    });
 
-    this.users.push(newUser);
-
-    return newUser;
+    return await this.userService.save(newlyCreatedUser);
   }
 
-  updateUser(id: number, updateData: UpdateUserDto): UserInterface {
-    const findUserIndex = this.users.findIndex((user) => user.id === id);
+  
+  async updateUser(id: number, updateData: UpdateUserDto): Promise<User> {
+    const user = await this.getUserById(id);
 
-    if (findUserIndex === -1) {
-      throw new NotFoundException(`User with id: ${id} not found`);
+    if (updateData.name) {
+      user.name = updateData.name;
     }
 
-    this.users[findUserIndex] = {
-      ...this.users[findUserIndex],
-      ...updateData,
-      updatedAt: new Date(),
-    };
+    if (updateData.email) {
+      user.email = updateData.email;
+    }
 
-    return this.users[findUserIndex];
+    if (updateData.age) {
+      user.age = updateData.age;
+    }
+
+    return await this.userService.save(user);
   }
 
-  deleteUser(id: number) {
-    console.log('delete user called');
-    const currentUserIndex = this.users.findIndex((user) => user.id === id);
-
-    if (currentUserIndex === -1) {
-      throw new NotFoundException(`User with id: ${id} not found`);
-    }
-
-    return this.users.splice(currentUserIndex, 1);
+  async deleteUser(id: number) {
+    await this.getUserById(id);
+    return await this.userService.delete({ id });
   }
 }
