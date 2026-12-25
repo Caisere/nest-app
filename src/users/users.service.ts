@@ -1,6 +1,9 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateUserDto, UpdateUserDto } from './dto/create-user.dto.js';
 import { ConfigService } from '@nestjs/config';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { User } from '../entities/user.entity.js';
 
 export interface UserInterface {
   id: number;
@@ -13,7 +16,12 @@ export interface UserInterface {
 
 @Injectable()
 export class UsersService {
-  constructor(private readonly configService: ConfigService) {}
+  constructor(
+    private readonly configService: ConfigService,
+
+    @InjectRepository(User)
+    private readonly userService: Repository<User>,
+  ) {}
   private users: UserInterface[] = [
     {
       id: 1,

@@ -3,9 +3,10 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { HealthController } from './health/health.controller.js';
 import { UsersModule } from './users/users.module.js';
-import { ConfigModule } from '@nestjs/config';
-import {} from 'typeorm';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { TypeOrmModule } from '@nestjs/typeorm';
 import { EnvValidation } from './validations/env.validation.js';
+import { User } from './entities/user.entity.js';
 
 @Module({
   imports: [
@@ -13,7 +14,16 @@ import { EnvValidation } from './validations/env.validation.js';
       isGlobal: true,
       validationSchema: EnvValidation,
     }),
-
+    TypeOrmModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => ({
+        type: 'postgres',
+        url: config.get<string>('DATABASE_URL'),
+        autoLoadEntities: true,
+        synchronize: true,
+        entities: [User],
+      }),
+    }),
     UsersModule,
   ],
   controllers: [AppController, HealthController],
