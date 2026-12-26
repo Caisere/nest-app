@@ -7,6 +7,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { EnvValidation } from './validations/env.validation.js';
 import { User } from './entities/user.entity.js';
+import { LoggerModule } from 'nestjs-pino';
 
 @Module({
   imports: [
@@ -25,6 +26,18 @@ import { User } from './entities/user.entity.js';
         synchronize: true,
         entities: [User],
       }),
+    }),
+    LoggerModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => {
+        const isProd = config.get<string>('NODE_ENV') === 'production';
+        return {
+          pinoHttp: {
+            level: isProd ? 'info' : 'debug',
+            transport: isProd ? undefined : { target: 'pino-pretty' },
+          },
+        };
+      },
     }),
     UsersModule,
   ],
