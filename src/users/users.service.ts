@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { CreateUserDto, UpdateUserDto } from './dto/create-user.dto.js';
 import { ConfigService } from '@nestjs/config';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -16,6 +16,9 @@ export interface UserInterface {
 
 @Injectable()
 export class UsersService {
+  private readonly logger = new Logger(UsersService.name, {
+    timestamp: true,
+  });
   constructor(
     private readonly configService: ConfigService,
 
@@ -32,6 +35,7 @@ export class UsersService {
     const user = await this.userService.findOneBy({ id });
 
     if (!user) {
+      this.logger.log(`User with id: ${id} not found`);
       throw new NotFoundException(`User with id: ${id} not found`);
     }
 
@@ -48,7 +52,6 @@ export class UsersService {
     return await this.userService.save(newlyCreatedUser);
   }
 
-  
   async updateUser(id: number, updateData: UpdateUserDto): Promise<User> {
     const user = await this.getUserById(id);
 

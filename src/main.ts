@@ -1,10 +1,18 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
-import { ValidationPipe } from '@nestjs/common';
+import { ConsoleLogger, ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create(AppModule, {
+    // logger: false,
+    logger: new ConsoleLogger({
+      prefix: 'MyApp',
+      // json: true,
+      // context:
+      redact: ['password', 'authorization']
+    }),
+  });
   app.useGlobalPipes(
     new ValidationPipe({
       disableErrorMessages: false,
