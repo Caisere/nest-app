@@ -8,6 +8,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { EnvValidation } from './validations/env.validation.js';
 import { User } from './entities/user.entity.js';
 import { LoggerModule } from 'nestjs-pino';
+import { AuthModule } from './auth/auth.module.js';
+import { PostModule } from './post/post.module.js';
 
 @Module({
   imports: [
@@ -40,6 +42,8 @@ import { LoggerModule } from 'nestjs-pino';
       },
     }),
     UsersModule,
+    AuthModule,
+    PostModule,
   ],
   controllers: [AppController, HealthController],
   providers: [AppService],
