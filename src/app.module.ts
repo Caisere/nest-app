@@ -6,10 +6,11 @@ import { UsersModule } from './users/users.module.js';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { EnvValidation } from './validations/env.validation.js';
-import { User } from './entities/user.entity.js';
+import { User } from './auth/entities/user.entity.js';
 import { LoggerModule } from 'nestjs-pino';
 import { AuthModule } from './auth/auth.module.js';
 import { PostModule } from './post/post.module.js';
+import { Post } from './post/entities/post.entity.js';
 
 @Module({
   imports: [
@@ -26,7 +27,7 @@ import { PostModule } from './post/post.module.js';
         migrationsRun: true,
         autoLoadEntities: true,
         synchronize: true,
-        entities: [User],
+        entities: [User, Post],
       }),
     }),
     LoggerModule.forRootAsync({

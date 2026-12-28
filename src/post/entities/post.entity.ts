@@ -4,21 +4,22 @@ import {
   PrimaryGeneratedColumn,
   CreateDateColumn,
   UpdateDateColumn,
+  OneToMany,
 } from 'typeorm';
 
 @Entity()
-export class User {
+export class Post {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column({ length: 50 })
-  name: string;
-
-  @Column({ length: 30 })
-  email: string;
+  @Column()
+  title: string;
 
   @Column()
-  age: number;
+  description: string;
+
+  @Column()
+  authorName: string;
 
   @CreateDateColumn()
   created_at: Date;

@@ -12,7 +12,7 @@ import {
 } from '@nestjs/common';
 import { UsersService } from './users.service.js';
 import { CreateUserDto, UpdateUserDto } from './dto/create-user.dto.js';
-import { User } from '../entities/user.entity.js';
+import { User } from '../auth/entities/user.entity.js';
 
 @Controller('users')
 export class UsersController {

@@ -3,7 +3,7 @@ import { CreateUserDto, UpdateUserDto } from './dto/create-user.dto.js';
 import { ConfigService } from '@nestjs/config';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { User } from '../entities/user.entity.js';
+import { User } from '../auth/entities/user.entity.js';
 
 @Injectable()
 export class UsersService {
