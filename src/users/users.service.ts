@@ -37,7 +37,6 @@ export class UsersService {
   async createUser(userData: CreateUserDto): Promise<User> {
     const newlyCreatedUser = this.userRepository.create({
       name: userData.name,
-      age: userData.age,
       email: userData.email,
     });
 
@@ -53,10 +52,6 @@ export class UsersService {
 
     if (updateData.email) {
       user.email = updateData.email;
-    }
-
-    if (updateData.age) {
-      user.age = updateData.age;
     }
 
     return await this.userRepository.save(user);
