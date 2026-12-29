@@ -15,8 +15,10 @@ describe('AppController', () => {
   });
 
   describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(appController.getHello()).toBe('Hello World!');
+    it('should return "Hello from the Application Home Endpoint!"', () => {
+      expect(appController.testHomeEndpoint()).toBe(
+        'Hello from the Application Home Endpoint!',
+      );
     });
   });
 });

@@ -1,8 +1,12 @@
-import { ConflictException, Injectable } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { User } from './entities/user.entity.js';
-import { RegisterUserDto } from './dto/register.user.dto.js';
+import { LoginUserDto, RegisterUserDto } from './dto/register.user.dto.js';
 
 @Injectable()
 export class AuthService {
@@ -35,5 +39,38 @@ export class AuthService {
     const { password, posts, ...rest } = newlyRegisterUser;
 
     return rest;
+  }
+
+  async loginUser(loginDetails: LoginUserDto) {
+    const user = await this.userRepository.findOne({
+      where: {
+        email: loginDetails.email,
+      },
+    });
+
+    if (!user || !this.confirmPassword(loginDetails.password, user.password)) {
+      throw new NotFoundException('Email or Password invalid');
+    }
+
+    return user;
+  }
+
+  private async hashPassword(passwword: string): Promise<string> {
+    // install and use bcrypt for password hashing
+    new Promise((resolve) => {
+      setTimeout(() => resolve, 150);
+    });
+    return '';
+  }
+
+  private async confirmPassword(
+    password: string,
+    storedPassword: string,
+  ): Promise<boolean> {
+    // install and use bcrypt
+    new Promise((resolve) => {
+      setTimeout(() => resolve, 150);
+    });
+    return true;
   }
 }

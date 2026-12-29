@@ -9,5 +9,6 @@ import { Post } from '../post/entities/post.entity.js';
   imports: [TypeOrmModule.forFeature([User, Post])],
   controllers: [AuthController],
   providers: [AuthService],
+  exports: [AuthService],
 })
 export class AuthModule {}
