@@ -6,7 +6,9 @@ import {
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { User } from './entities/user.entity.js';
-import { LoginUserDto, RegisterUserDto } from './dto/register.user.dto.js';
+import { RegisterUserDto } from './dto/register.user.dto.js';
+import { LoginUserDto } from './dto/login.user.dto.js';
+
 
 @Injectable()
 export class AuthService {
@@ -31,7 +33,7 @@ export class AuthService {
     const user = this.userRepository.create({
       name: registerUser.name,
       email: registerUser.email,
-      password: registerUser.password,
+      password: await this.hashPassword(registerUser.password),
     });
 
     const newlyRegisterUser = await this.userRepository.save(user);
