@@ -56,6 +56,8 @@ export class AuthService {
 
     const { password, posts, ...rest } = user;
 
+    //TODO: jwt implementation using nest/jwt package
+
     return rest;
   }
 
