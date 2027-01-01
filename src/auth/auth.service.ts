@@ -8,7 +8,7 @@ import { Repository } from 'typeorm';
 import { User } from './entities/user.entity.js';
 import { RegisterUserDto } from './dto/register.user.dto.js';
 import { LoginUserDto } from './dto/login.user.dto.js';
-
+import bcrypt from 'bcrypt';
 
 @Injectable()
 export class AuthService {
@@ -58,21 +58,13 @@ export class AuthService {
   }
 
   private async hashPassword(passwword: string): Promise<string> {
-    // install and use bcrypt for password hashing
-    new Promise((resolve) => {
-      setTimeout(() => resolve, 150);
-    });
-    return '';
+    return await bcrypt.hash(passwword, 10);
   }
 
   private async confirmPassword(
     password: string,
     storedPassword: string,
   ): Promise<boolean> {
-    // install and use bcrypt
-    new Promise((resolve) => {
-      setTimeout(() => resolve, 150);
-    });
-    return true;
+    return await bcrypt.compare(password, storedPassword);
   }
 }
