@@ -54,7 +54,9 @@ export class AuthService {
       throw new NotFoundException('Email or Password invalid');
     }
 
-    return user;
+    const { password, posts, ...rest } = user;
+
+    return rest;
   }
 
   private async hashPassword(passwword: string): Promise<string> {

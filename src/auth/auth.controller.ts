@@ -7,13 +7,13 @@ import { LoginUserDto } from './dto/login.user.dto.js';
 export class AuthController {
   constructor(private readonly authServices: AuthService) {}
 
-  @Post()
+  @Post('register')
   @HttpCode(HttpStatus.CREATED)
   regiserUser(@Body() userDetail: RegisterUserDto) {
     return this.authServices.registerUser(userDetail);
   }
 
-  @Post()
+  @Post('login')
   @HttpCode(HttpStatus.CREATED)
   loginUser(@Body() loginDetails: LoginUserDto) {
     return this.authServices.loginUser(loginDetails);
